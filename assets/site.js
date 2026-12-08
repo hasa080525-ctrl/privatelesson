@@ -164,3 +164,38 @@ function submitHelpForm(){
   if(step2) step2.style.display = 'none';
   if(step3) step3.style.display = '';
 }
+
+function openSchoolInfo(btn){
+  const name = btn.getAttribute('data-name');
+  const address = btn.getAttribute('data-address');
+  const phone = btn.getAttribute('data-phone');
+  let overlay = document.getElementById('schoolInfoOverlay');
+  if(!overlay){
+    overlay = document.createElement('div');
+    overlay.id = 'schoolInfoOverlay';
+    overlay.className = 'school-info-overlay';
+    overlay.innerHTML =
+      '<div class="school-info-modal">' +
+        '<button type="button" class="school-info-close" aria-label="닫기" onclick="closeSchoolInfo()">&times;</button>' +
+        '<h3 id="schoolInfoName"></h3>' +
+        '<div class="school-info-row"><span class="label">📍 주소</span><span id="schoolInfoAddress"></span></div>' +
+        '<div class="school-info-row"><span class="label">☎ 전화</span><span id="schoolInfoPhone"></span></div>' +
+        '<p class="school-info-note" id="schoolInfoNote"></p>' +
+      '</div>';
+    overlay.addEventListener('click', function(e){ if(e.target === overlay) closeSchoolInfo(); });
+    document.body.appendChild(overlay);
+  }
+  const hasInfo = address && phone;
+  document.getElementById('schoolInfoName').textContent = name;
+  document.getElementById('schoolInfoAddress').textContent = hasInfo ? address : '정보 준비 중';
+  document.getElementById('schoolInfoPhone').textContent = hasInfo ? phone : '정보 준비 중';
+  document.getElementById('schoolInfoNote').textContent = hasInfo ? '' : '정확한 정보는 전화·카카오톡 상담 시 바로 안내해드립니다.';
+  overlay.classList.add('open');
+}
+function closeSchoolInfo(){
+  const overlay = document.getElementById('schoolInfoOverlay');
+  if(overlay) overlay.classList.remove('open');
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeSchoolInfo();
+});

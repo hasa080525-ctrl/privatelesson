@@ -205,6 +205,34 @@ section{padding:76px 0;}
 .region-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
 .region-grid a{display:block; background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:14px 10px; text-align:center; font-size:13.5px; font-weight:700;}
 .region-grid a:hover{border-color:var(--coral); color:var(--coral-dark);}
+.region-grid-item{position:relative;}
+.region-grid-item a{padding-right:28px;}
+
+/* 학교 정보(주소·전화) 모달 */
+.school-info-btn{
+  position:absolute; top:5px; right:5px; width:22px; height:22px; border-radius:50%;
+  border:1px solid var(--line); background:#fff; color:var(--slate-2,#777); font-size:12px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; z-index:1; line-height:1;
+}
+.school-info-btn:hover, .school-info-btn:focus-visible{border-color:var(--coral); color:var(--coral-dark);}
+.school-card .school-info-btn{top:14px; right:14px;}
+.school-info-overlay{
+  display:none; position:fixed; inset:0; background:rgba(43,36,29,0.6); z-index:220;
+  align-items:center; justify-content:center; padding:20px;
+}
+.school-info-overlay.open{display:flex;}
+.school-info-modal{
+  background:#fff; border-radius:20px; max-width:380px; width:100%;
+  padding:26px; position:relative; text-align:left;
+}
+.school-info-close{
+  position:absolute; top:16px; right:16px; background:none; border:none; font-size:22px;
+  color:var(--slate-2,#777); cursor:pointer; line-height:1;
+}
+.school-info-modal h3{font-size:18px; margin-bottom:14px; padding-right:24px;}
+.school-info-row{display:flex; gap:10px; font-size:14px; line-height:1.5; margin-bottom:10px; color:var(--slate,#444);}
+.school-info-row .label{flex-shrink:0; font-weight:700; color:var(--navy);}
+.school-info-note{font-size:12.5px; color:var(--slate-2,#888); margin-top:4px;}
 
 footer{background:var(--navy); color:#9FB0BA; padding:48px 0 26px;}
 .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; margin-bottom:36px;}
